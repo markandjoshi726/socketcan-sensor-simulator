@@ -1,5 +1,7 @@
 # SocketCAN temperature sensor simulator
 
+[![SocketCAN protocol](https://github.com/markandjoshi726/socketcan-sensor-simulator/actions/workflows/verification.yml/badge.svg?branch=main)](https://github.com/markandjoshi726/socketcan-sensor-simulator/actions/workflows/verification.yml)
+
 A C11 program for testing a Linux CAN client without a physical sensor. Discover a virtual node, request a batch of temperature readings and check how the client handles a response split across multiple Classical CAN frames.
 
 The simulator generates the same temperature ramp for every request. That makes a lost frame, a swapped byte or an incorrect sample count easy to spot.
