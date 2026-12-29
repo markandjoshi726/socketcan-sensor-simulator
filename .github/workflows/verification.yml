@@ -1,0 +1,29 @@
+name: SocketCAN protocol
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile simulator and test protocol and CLI
+        run: make test
+      - name: Check address safety and undefined behaviour
+        run: make sanitize
+      - name: Set up a virtual CAN bus
+        run: |
+          sudo modprobe vcan
+          sudo ip link add dev vcan0 type vcan
+          sudo ip link set dev vcan0 up
+      - name: Exercise multi-frame replies over vcan0
+        run: make integration
